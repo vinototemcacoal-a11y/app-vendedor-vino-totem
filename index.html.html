@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#081B3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Vi no Totem">
+<title>Vi no Totem — Vendedor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:#081B3D;}
+:root{
+  --navy:#081B3D;--navy2:#102C5C;--navy3:#163768;
+  --primary:#0A3FB5;--sky:#2E9BF5;
+  --amber:#E8A33D;--amber2:#C9802A;
+  --paper:#F5F2EA;--paperdark:#EDE9DF;
+  --ink:#14213D;--muted:#55678A;--mutedsoft:#8096B8;
+  --white:#FFFFFF;--border:#DCE6F7;
+  --green:#16A34A;--red:#DC2626;--reddim:#FEE2E2;
+  --greendim:#DCFCE7;--amberdim:#FEF3C7;
+  --r:14px;--rs:8px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+}
+
+/* ── LAYOUT ── */
+#app{display:flex;flex-direction:column;height:100%;height:100dvh;}
+
+.app-header{
+  background:var(--navy);
+  padding:calc(var(--safe-top) + 10px) 16px 10px;
+  display:flex;align-items:center;gap:10px;
+  flex-shrink:0;border-bottom:1px solid var(--navy3);
+}
+.app-header .logo-eye{font-size:22px;line-height:1;}
+.app-header .brand{display:flex;flex-direction:column;line-height:1.1;}
+.app-header .brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:#fff;letter-spacing:.5px;}
+.app-header .brand-sub{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;color:var(--mutedsoft);letter-spacing:1.5px;text-transform:uppercase;}
+.app-header .header-right{margin-left:auto;display:flex;gap:8px;}
+.icon-btn{background:none;border:none;color:var(--mutedsoft);font-size:18px;padding:6px;cursor:pointer;border-radius:8px;}
+.icon-btn:active{background:var(--navy2);}
+
+.tab-panels{flex:1;overflow:hidden;position:relative;}
+.tab-panel{
+  position:absolute;inset:0;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--paper);
+  display:none;
+  padding-bottom:calc(70px + var(--safe-bot));
+}
+.tab-panel.active{display:block;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  background:var(--navy);
+  border-top:1px solid var(--navy3);
+  display:flex;
+  flex-shrink:0;
+  padding-bottom:var(--safe-bot);
+}
+.nav-tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 4px 6px;border:none;background:none;cursor:pointer;
+  color:var(--mutedsoft);transition:color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-tab .tab-icon{font-size:20px;line-height:1;}
+.nav-tab .tab-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.3px;}
+.nav-tab.active{color:var(--amber);}
+.nav-tab:active{opacity:.7;}
+
+/* ── SUB-NAV ── */
+.sub-nav-wrap{
+  position:sticky;top:0;z-index:10;
+  background:var(--paper);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px 10px;
+}
+.sub-nav{
+  display:flex;gap:8px;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+  padding-bottom:2px;
+}
+.sub-nav::-webkit-scrollbar{display:none;}
+.sub-pill{
+  flex-shrink:0;
+  background:var(--white);border:1.5px solid var(--border);
+  color:var(--muted);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
+  padding:6px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+.sub-pill.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.sub-pill:active{opacity:.8;}
+
+.sub-section{display:none;}
+.sub-section.active{display:block;}
+
+/* ── CONTENT PRIMITIVES ── */
+.pad{padding:16px;}
+.section-head{padding:20px 16px 8px;}
+.section-title{
+  font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;
+  color:var(--ink);line-height:1.05;
+}
+.section-sub{font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5;}
+
+.eyebrow{
+  font-family:'Inter',sans-serif;font-size:10px;font-weight:700;
+  color:var(--sky);letter-spacing:1.8px;text-transform:uppercase;
+  margin-bottom:4px;
+}
+
+.card{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);
+  margin:0 16px 12px;overflow:hidden;
+}
+.card.dark{background:var(--navy);border-color:var(--navy2);}
+.card.amber-border{border-color:var(--amber);border-width:1.5px;}
+.card-body{padding:14px 16px;}
+.card-title{font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:var(--ink);}
+.card.dark .card-title{color:#fff;}
+.card-text{font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);line-height:1.55;margin-top:4px;}
+.card.dark .card-text{color:var(--mutedsoft);}
+
+/* hero card */
+.hero-card{
+  background:var(--navy);border-radius:var(--r);
+  margin:16px;padding:20px;
+  position:relative;overflow:hidden;
+}
+.hero-card::after{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:130px;height:130px;border-radius:50%;
+  background:var(--navy2);
+}
+.hero-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:var(--amber);letter-spacing:1.8px;text-transform:uppercase;}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:#fff;line-height:1.08;margin-top:4px;position:relative;z-index:1;}
+.hero-sub{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--mutedsoft);margin-top:8px;line-height:1.5;position:relative;z-index:1;}
+.hero-btns{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;flex-wrap:wrap;}
+.hero-btn{
+  font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;
+  padding:8px 16px;border-radius:20px;border:none;cursor:pointer;
+  letter-spacing:.3px;
+}
+.hero-btn.primary{background:var(--primary);color:#fff;}
+.hero-btn.amber{background:var(--amber);color:#fff;}
+.hero-btn:active{opacity:.8;}
+
+/* stats row */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px 12px;}
+.stat-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--primary);}
+.stat-l{font-family:'Inter',sans-serif;font-size:9.5px;color:var(--muted);margin-top:1px;line-height:1.2;}
+
+/* badge / tag */
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.3px;}
+.tag-local{background:#E0F2FE;color:#0369A1;}
+.tag-cidade{background:#F3E8FF;color:#7E22CE;}
+.tag-regional{background:#DCFCE7;color:#15803D;}
+.tag-premium{background:var(--amberdim);color:var(--amber2);}
+.tag-a{background:#DCFCE7;color:#15803D;}
+.tag-b{background:var(--amberdim);color:var(--amber2);}
+.tag-c{background:#F3F4F6;color:#374151;}
+.tag-info{background:#EFF6FF;color:#1D4ED8;}
+
+/* icon row item */
+.icon-row{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);}
+.icon-row:last-child{border-bottom:none;}
+.icon-circle{width:38px;height:38px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.icon-circle.amber{background:var(--amber);}
+.icon-circle.navy{background:var(--navy);}
+.icon-circle.green{background:#16A34A;}
+.icon-circle.sm{width:32px;height:32px;font-size:13px;}
+.icon-row-text{flex:1;}
+.icon-row-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--ink);}
+.icon-row-desc{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px;}
+
+/* accordion */
+.accordion{margin:0 16px 12px;background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;}
+.accordion.dark{background:var(--navy);border-color:var(--navy2);}
+.acc-item{border-bottom:1px solid var(--border);}
+.accordion.dark .acc-item{border-color:var(--navy3);}
+.acc-item:last-child{border-bottom:none;}
+.acc-head{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;
+  background:none;border:none;width:100%;text-align:left;cursor:pointer;
+}
+.acc-head:active{background:rgba(0,0,0,.03);}
+.acc-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--amber);width:20px;flex-shrink:0;}
+.acc-label{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--ink);flex:1;line-height:1.3;}
+.accordion.dark .acc-label{color:#fff;}
+.acc-arrow{font-size:10px;color:var(--mutedsoft);transition:transform .2s;}
+.acc-item.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{display:none;padding:0 16px 14px;}
+.acc-item.open .acc-body{display:block;}
+
+/* script card */
+.script-box{background:var(--navy);border-radius:10px;padding:14px;margin-top:8px;position:relative;}
+.script-text{font-family:'Inter',sans-serif;font-size:13px;color:#fff;line-height:1.6;}
+.copy-btn{
+  display:flex;align-items:center;gap:6px;
+  background:var(--primary);border:none;color:#fff;
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:700;
+  padding:8px 14px;border-radius:8px;cursor:pointer;margin-top:10px;
+  letter-spacing:.3px;
+}
+.copy-btn:active{opacity:.8;}
+.copy-btn .copy-icon{font-size:13px;}
+
+/* response box */
+.response-box{background:var(--greendim);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px;margin-top:8px;}
+.response-text{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);line-height:1.55;}
+
+/* callout */
+.callout{display:flex;gap:10px;border-radius:10px;padding:12px 14px;margin:0 16px 12px;}
+.callout-do{background:var(--greendim);}
+.callout-dont{background:var(--reddim);}
+.callout-info{background:#EFF6FF;}
+.callout-warn{background:var(--amberdim);}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.callout-text{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);line-height:1.55;}
+.callout-text b{font-weight:700;}
+
+/* checklist */
+.checklist{margin:0 16px 12px;background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;}
+.checklist-head{
+  background:var(--primary);padding:12px 16px;
+  font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.checklist-count{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,.75);}
+.cl-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;}
+.cl-item:last-child{border-bottom:none;}
+.cl-item:active{background:var(--paper);}
+.cl-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.cl-item.checked .cl-check{background:var(--green);border-color:var(--green);}
+.cl-check-icon{display:none;font-size:13px;color:#fff;font-weight:900;}
+.cl-item.checked .cl-check-icon{display:block;}
+.cl-label{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);line-height:1.4;}
+.cl-item.checked .cl-label{color:var(--muted);text-decoration:line-through;}
+.checklist-bar{height:4px;background:var(--border);}
+.checklist-bar-fill{height:100%;background:var(--green);transition:width .3s;border-radius:0 2px 2px 0;}
+
+/* table */
+.tbl-wrap{overflow-x:auto;margin:0 16px 12px;}
+.tbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r);overflow:hidden;font-family:'Inter',sans-serif;font-size:12.5px;}
+.tbl th{background:var(--primary);color:#fff;padding:10px 10px;text-align:left;font-weight:700;font-size:12px;letter-spacing:.3px;}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--ink);vertical-align:top;line-height:1.45;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:var(--paper);}
+
+/* tool grid */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 12px;}
+.tool-btn{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;
+  text-align:left;transition:all .15s;
+}
+.tool-btn.placeholder{border-color:var(--amber);border-style:dashed;}
+.tool-btn:active{background:var(--paper);}
+.tool-icon{font-size:22px;}
+.tool-title{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--ink);}
+.tool-desc{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);line-height:1.4;}
+.tool-btn.placeholder .tool-title{color:var(--amber2);}
+
+/* step cards */
+.step-grid{display:flex;flex-direction:column;gap:10px;margin:0 16px 12px;}
+.step-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.step-card-head{background:var(--primary);padding:10px 14px;display:flex;align-items:center;gap:10px;}
+.step-num{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--amber);}
+.step-title-text{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:#fff;}
+.step-body{padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.step-field{display:flex;flex-direction:column;gap:3px;}
+.step-field-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:var(--sky);letter-spacing:1px;text-transform:uppercase;}
+.step-field-text{font-family:'Inter',sans-serif;font-size:12px;color:var(--ink);line-height:1.45;}
+.step-field.full{grid-column:1/-1;}
+.step-field-bad{color:var(--red);}
+
+/* plan cards */
+.plan-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  margin:0 16px 10px;overflow:hidden;
+}
+.plan-card-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.plan-name{font-family:'Inter',sans-serif;font-size:15px;font-weight:700;color:var(--ink);}
+.plan-body{padding:12px 14px;}
+.plan-pricing{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);line-height:1.65;}
+.plan-when{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--ink);line-height:1.5;margin-top:6px;}
+.plan-when b{color:var(--primary);}
+
+/* routine timeline */
+.timeline{margin:0 16px 12px;display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:12px;}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0;}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:4px;}
+.tl-line{width:2px;flex:1;background:var(--border);margin-top:4px;}
+.tl-item:last-child .tl-line{display:none;}
+.tl-content{padding-bottom:16px;flex:1;}
+.tl-time{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.8px;}
+.tl-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-top:2px;}
+.tl-desc{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5;}
+
+/* divider */
+.divider{height:1px;background:var(--border);margin:4px 16px 16px;}
+.section-gap{height:8px;}
+
+/* list */
+.list-block{margin:0 16px 12px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);}
+.list-item{display:flex;align-items:flex-start;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);}
+.list-item:last-child{border-bottom:none;}
+.list-bullet{color:var(--amber);font-weight:900;font-size:12px;margin-top:2px;flex-shrink:0;}
+.list-text{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);line-height:1.5;}
+.list-text b{font-weight:700;}
+
+/* kpi grid */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 12px;}
+.kpi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.kpi-icon{font-size:20px;margin-bottom:6px;}
+.kpi-label{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+.kpi-target{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--primary);line-height:1;}
+.kpi-unit{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* search bar */
+.search-wrap{padding:10px 16px 0;}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  padding:0 12px;height:38px;
+}
+.search-box input{
+  flex:1;border:none;background:none;outline:none;
+  font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);
+}
+.search-box .si{color:var(--mutedsoft);font-size:15px;}
+
+/* toast */
+#toast{
+  position:fixed;bottom:calc(70px + var(--safe-bot) + 12px);left:50%;transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+  padding:10px 18px;border-radius:20px;pointer-events:none;
+  opacity:0;transition:all .25s;z-index:100;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* empty state */
+.empty{padding:40px 16px;text-align:center;color:var(--muted);font-family:'Inter',sans-serif;font-size:14px;}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--border);}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="app-header">
+  <div class="logo-eye">👁️</div>
+  <div class="brand">
+    <div class="brand-name">Vi no Totem</div>
+    <div class="brand-sub">App do Vendedor</div>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" id="searchToggle" title="Buscar">🔍</button>
+  </div>
+</header>
+
+<!-- ═══════════ TAB PANELS ═══════════ -->
+<div class="tab-panels">
+
+<!-- ══════ TAB 1: INÍCIO ══════ -->
+<div class="tab-panel active" id="tab-inicio">
+
+  <div class="hero-card">
+    <div class="hero-label">Missão do dia</div>
+    <div class="hero-title">5 leads novos.<br>8 contatos.<br>1 proposta enviada.</div>
+    <div class="hero-sub">Régua mínima de um dia normal. Todo dia começa com prospecção ativa.</div>
+    <div class="hero-btns">
+      <button class="hero-btn amber" onclick="goTab('tab-leads')">📍 Captar leads</button>
+      <button class="hero-btn primary" onclick="goTab('tab-vender')">💬 Vender agora</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">cidades</div></div>
+    <div class="stat-box"><div class="stat-n">4</div><div class="stat-l">academias</div></div>
+    <div class="stat-box"><div class="stat-n">4</div><div class="stat-l">totens</div></div>
+    <div class="stat-box"><div class="stat-n">8</div><div class="stat-l">telas</div></div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">O que é</div>
+    <div class="section-title">Vi no Totem</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-text">A Vi no Totem instala <b>totens e telas dentro de academias</b> e vende esse espaço, em vídeo, para marcas que querem aparecer pra quem treina. Mas o que realmente vendemos:</div>
+    </div>
+    <div style="background:var(--primary);padding:14px 16px;margin-top:0;">
+      <div style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:#fff;line-height:1.5;">"Não vendemos espaço em tela. Vendemos <span style="color:var(--amber)">atenção qualificada e recorrente</span> dentro do ambiente onde o público decide cuidar de si mesmo."</div>
+    </div>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:0;">
+    <div class="callout-icon">💡</div>
+    <div class="callout-text">Use essa frase quando o cliente perguntar "mas o que é isso exatamente?" — ela posiciona sem parecer técnico.</div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">Rede atual</div>
+    <div class="section-title">Onde estamos</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <tr><th>Cidade</th><th>Academia</th><th>Totens</th><th>Telas</th></tr>
+      <tr><td>Cacoal</td><td>Stark Cacoal</td><td>1</td><td>2 × 43"</td></tr>
+      <tr><td>Rolim de Moura</td><td>Evoxx Rolim</td><td>1</td><td>—</td></tr>
+      <tr><td>Ji-Paraná</td><td>Stark Ji-Paraná</td><td>1</td><td>2 × 43"</td></tr>
+      <tr><td>Ji-Paraná</td><td><b>Modelo do Corpo</b></td><td>1</td><td><b>4 × 50"</b></td></tr>
+    </table>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">Portfólio</div>
+    <div class="section-title">Os 6 formatos</div>
+  </div>
+
+  <div class="plan-card">
+    <div class="plan-card-head"><div class="plan-name">Plano Local</div><span class="tag tag-local">LOCAL</span></div>
+    <div class="plan-body">
+      <div class="plan-pricing">Bronze trimestral R$397/mês (R$1.191) · Prata semestral R$347/mês (R$2.082) · Ouro anual R$297/mês (R$3.564)</div>
+      <div class="plan-when"><b>Quando:</b> cliente quer aparecer em 1 academia, 1 cidade.</div>
+    </div>
+  </div>
+
+  <div class="plan-card">
+    <div class="plan-card-head"><div class="plan-name">Plano Cidade</div><span class="tag tag-cidade">CIDADE</span></div>
+    <div class="plan-body">
+      <div class="plan-pricing">Trimestral R$597/mês (R$1.791) · Semestral R$547/mês (R$3.282) · Anual R$497/mês (R$5.964)</div>
+      <div class="plan-when"><b>Quando:</b> quer cobrir todas as academias de uma cidade (ex: Ji-Paraná = Stark JP + Modelo do Corpo).</div>
+    </div>
+  </div>
+
+  <div class="plan-card">
+    <div class="plan-card-head"><div class="plan-name">Plano Regional</div><span class="tag tag-regional">REGIONAL</span></div>
+    <div class="plan-body">
+      <div class="plan-pricing">Trimestral R$697/mês (R$2.091) · Semestral R$647/mês (R$3.882) · Anual R$597/mês (R$7.164)</div>
+      <div class="plan-when"><b>Quando:</b> cliente atua em 2 das 3 cidades da rede. Alinhe com Rodolfo antes de propor.</div>
+    </div>
+  </div>
+
+  <div class="plan-card">
+    <div class="plan-card-head"><div class="plan-name">Regional Completo</div><span class="tag tag-regional">3 CIDADES</span></div>
+    <div class="plan-body">
+      <div class="plan-pricing">Semestral R$747/mês (R$4.482) · Anual R$697/mês (R$8.364)</div>
+      <div class="plan-when"><b>Quando:</b> cliente quer presença nas 3 cidades. Sempre via Rodolfo.</div>
+    </div>
+  </div>
+
+  <div class="plan-card">
+    <div class="plan-card-head"><div class="plan-name">Lançamento Ji-Paraná</div><span class="tag tag-b">PROMO</span></div>
+    <div class="plan-body">
+      <div class="plan-pricing">15% off sobre o Plano Local Trimestral → <b>R$595/mês</b> (válido 60 dias)</div>
+      <div class="plan-when"><b>Quando:</b> lead de Ji-Paraná querendo decidir logo. Use para gerar urgência real.</div>
+    </div>
+  </div>
+
+  <div class="plan-card amber-border">
+    <div class="plan-card-head"><div class="plan-name">Pacote Premium</div><span class="tag tag-premium">PREMIUM</span></div>
+    <div class="plan-body">
+      <div class="plan-pricing" style="color:var(--amber2);font-weight:700;">Sob consulta — proposta personalizada</div>
+      <div class="plan-when"><b>Quando:</b> Modelo do Corpo JP, dominância de marca, ticket alto. Envolver Rodolfo obrigatoriamente.</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">Sua função</div>
+    <div class="section-title">Papel do vendedor</div>
+  </div>
+  <div class="callout callout-do">
+    <div class="callout-icon">✅</div>
+    <div class="callout-text"><b>Seu trabalho:</b> prospectar, qualificar, apresentar, diagnosticar, montar proposta, fazer follow-up, fechar, e passar pro pós-venda. Tudo no funil, nada fora.</div>
+  </div>
+  <div class="callout callout-dont">
+    <div class="callout-icon">🚫</div>
+    <div class="callout-text"><b>Não é seu trabalho:</b> criar vídeos, gerenciar a grade, cobrar cliente ativo, resolver problema técnico. Isso é com a Leilane.</div>
+  </div>
+  <div class="section-gap"></div>
+
+</div><!-- /tab-inicio -->
+
+
+<!-- ══════ TAB 2: LEADS ══════ -->
+<div class="tab-panel" id="tab-leads">
+
+  <div class="sub-nav-wrap">
+    <div class="sub-nav" id="leads-subnav">
+      <button class="sub-pill active" data-target="leads-maps">🗺️ Maps</button>
+      <button class="sub-pill" data-target="leads-instagram">📸 Instagram</button>
+      <button class="sub-pill" data-target="leads-caminhada">🚶 Entorno</button>
+      <button class="sub-pill" data-target="leads-indicacao">🤝 Indicação</button>
+      <button class="sub-pill" data-target="leads-regional">🌍 Regional</button>
+      <button class="sub-pill" data-target="leads-lista">📋 Lista</button>
+    </div>
+  </div>
+
+  <!-- MAPS -->
+  <div class="sub-section active" id="leads-maps">
+    <div class="section-head">
+      <div class="eyebrow">Fonte 1</div>
+      <div class="section-title">Google Maps</div>
+      <div class="section-sub">A melhor fonte de leads frios. Use todo dia pra montar sua lista.</div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-icon">🎯</div>
+      <div class="callout-text"><b>Meta:</b> gerar 15–20 novos leads por semana usando Maps. Meta diária: 5 leads novos registrados no CRM.</div>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <div class="eyebrow">Passo a passo</div>
+      <div class="card-title" style="margin-top:4px;">Como usar o Google Maps</div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">1️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Abra o Maps na cidade da academia</div><div class="icon-row-desc">Digite o nome da cidade (ex: "Cacoal, RO") e centralize o mapa nela.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">2️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Pesquise por segmento</div><div class="icon-row-desc">Use termos como: clínica estética, farmácia, suplementação, academia, energia solar, construtora, faculdade, concessionária.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">3️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Ajuste o raio</div><div class="icon-row-desc">Veja os resultados no raio de 2–5km da academia. Depois expanda pra toda a cidade.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">4️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Anote ou salve o lead</div><div class="icon-row-desc">Nome da empresa, telefone/WhatsApp (no perfil), segmento, cidade. Lança no CRM antes de ligar.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">5️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Identifique se tem mais de uma cidade</div><div class="icon-row-desc">Se o perfil mencionar outras filiais ou o site mostrar mais cidades → lead regional → alinhe com Rodolfo.</div></div>
+    </div>
+    </div>
+
+    <div class="section-head"><div class="section-title" style="font-size:20px;">Termos pra pesquisar</div></div>
+    <div class="list-block">
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">clínica estética / clínica de saúde / clínica odontológica</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">farmácia / drogaria</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">loja de suplementos / suplementação esportiva</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">academia / pilates / crossfit</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">energia solar / painéis solares</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">construtora / imobiliária</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">concessionária / revendedora de veículos</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">faculdade / curso técnico / escola de idiomas</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">plano de saúde / convênio médico</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">restaurante saudável / delivery fit / lanches</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">pet shop / veterinário (alto consumo local)</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">ótica / joalheria / loja de roupas fitness</div></div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text"><b>Regra de território:</b> registre o lead no CRM antes de ligar. Quem registra primeiro é dono por 15 dias.</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /leads-maps -->
+
+  <!-- INSTAGRAM -->
+  <div class="sub-section" id="leads-instagram">
+    <div class="section-head">
+      <div class="eyebrow">Fonte 2</div>
+      <div class="section-title">Instagram</div>
+      <div class="section-sub">Ótimo pra encontrar o decisor direto e identificar se a empresa investe em marketing.</div>
+    </div>
+
+    <div class="card"><div class="card-body"><div class="eyebrow">Como usar</div></div>
+    <div class="icon-row">
+      <div class="icon-circle sm">1️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Buscar por localização</div><div class="icon-row-desc">Pesquise no Explore com o nome da cidade + segmento: "clínica estética Cacoal", "suplementos Ji-Paraná".</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">2️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Ver seguidores das academias parceiras</div><div class="icon-row-desc">Perfil da Stark Cacoal, Evoxx Rolim, Stark JP, Modelo do Corpo → ver quem segue. Empresas locais que seguem academia = alto potencial.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">3️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Sinais de empresa ativa</div><div class="icon-row-desc">Posts frequentes, stories, anúncios rodando (ícone "patrocinado") → empresa investe em marketing → lead quente.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">4️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Puxar contato</div><div class="icon-row-desc">Prioridade: <b>1º WhatsApp na bio</b> → 2º botão de contato → 3º Direct. Direct é o último recurso.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">5️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Ver seguidores de concorrentes</div><div class="icon-row-desc">Empresas que seguem outras mídias locais ou rádios provavelmente já têm verba de marketing.</div></div>
+    </div>
+    </div>
+
+    <div class="callout callout-do">
+      <div class="callout-icon">✅</div>
+      <div class="callout-text"><b>Sinal de lead bom:</b> perfil com +500 seguidores, posts regulares (pelo menos 1 por semana), bio com WhatsApp, stories ativos.</div>
+    </div>
+    <div class="callout callout-dont">
+      <div class="callout-icon">🚫</div>
+      <div class="callout-text"><b>Sinal de lead ruim:</b> último post há mais de 3 meses, menos de 100 seguidores, sem bio completa.</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /leads-instagram -->
+
+  <!-- CAMINHADA -->
+  <div class="sub-section" id="leads-caminhada">
+    <div class="section-head">
+      <div class="eyebrow">Fonte 3</div>
+      <div class="section-title">Caminhada no entorno</div>
+      <div class="section-sub">Prospecção física. Funciona muito bem em cidades menores como Cacoal, Rolim e Ji-Paraná.</div>
+    </div>
+
+    <div class="card"><div class="card-body"><div class="eyebrow">Como fazer</div></div>
+    <div class="icon-row">
+      <div class="icon-circle sm">1️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Mapeie num raio de 5–8 quadras</div><div class="icon-row-desc">Saia da academia a pé ou de carro e anote todos os negócios ao redor: nome, segmento, endereço.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">2️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Anote o contato na hora</div><div class="icon-row-desc">Peça o WhatsApp do responsável, ou fotografe o telefone na fachada. Não confie na memória.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">3️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Avalie o nível de aderência</div><div class="icon-row-desc"><b>Alta:</b> clínica, suplementação, farmácia, alimentação saudável, estética. <b>Média:</b> roupas, calçados, petshop. <b>Baixa:</b> atacado, serviços B2B.</div></div>
+    </div>
+    <div class="icon-row">
+      <div class="icon-circle sm">4️⃣</div>
+      <div class="icon-row-text"><div class="icon-row-title">Lance no CRM ainda no dia</div><div class="icon-row-desc">Nome, segmento, endereço, contato, classificação A/B/C. Não deixe pra depois.</div></div>
+    </div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-icon">📍</div>
+      <div class="callout-text">A caminhada é especialmente eficaz em <b>Rolim de Moura</b> (menor raio, decisores fáceis de encontrar) e em torno da <b>Modelo do Corpo em Ji-Paraná</b> (área comercial densa).</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /leads-caminhada -->
+
+  <!-- INDICAÇÃO -->
+  <div class="sub-section" id="leads-indicacao">
+    <div class="section-head">
+      <div class="eyebrow">Fonte 4</div>
+      <div class="section-title">Indicações</div>
+      <div class="section-sub">Lead de indicação fecha 3x mais rápido. Peça sempre.</div>
+    </div>
+
+    <div class="list-block">
+      <div class="list-item">
+        <div class="list-bullet">🏢</div>
+        <div class="list-text"><b>Anunciantes ativos:</b> "Tem algum parceiro ou fornecedor seu que poderia se beneficiar de aparecer aqui também?"</div>
+      </div>
+      <div class="list-item">
+        <div class="list-bullet">🏋️</div>
+        <div class="list-text"><b>Donos das academias:</b> eles conhecem o comércio local melhor do que qualquer um. Pergunte direto quem frequenta a academia e tem negócio.</div>
+      </div>
+      <div class="list-item">
+        <div class="list-bullet">👟</div>
+        <div class="list-text"><b>Alunos da academia:</b> muitos têm negócio próprio ou conhecem quem tem. Peça pro dono da academia facilitar essa conversa.</div>
+      </div>
+      <div class="list-item">
+        <div class="list-bullet">🤝</div>
+        <div class="list-text"><b>Contatos do Rodolfo:</b> pergunte ao Rodolfo quem ele já conhece na cidade que pode ter interesse. Ele tem rede local forte.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-do">
+      <div class="callout-icon">💬</div>
+      <div class="callout-text"><b>Script de pedido de indicação:</b> "Fulano, você conhece algum negócio local que poderia se beneficiar de aparecer pra quem treina aqui? Mesmo que seja de outro segmento, qualquer indicação ajuda."</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /leads-indicacao -->
+
+  <!-- REGIONAL -->
+  <div class="sub-section" id="leads-regional">
+    <div class="section-head">
+      <div class="eyebrow">Fonte 5</div>
+      <div class="section-title">Leads regionais</div>
+      <div class="section-sub">Empresas com atuação em mais de uma cidade. Ticket maior, venda mais consultiva.</div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">🔴</div>
+      <div class="callout-text"><b>Regra obrigatória:</b> qualquer lead regional precisa de alinhamento com Rodolfo ANTES de enviar proposta. Nunca mande proposta regional sozinho.</div>
+    </div>
+
+    <div class="section-head"><div class="section-title" style="font-size:20px;">Como identificar</div></div>
+    <div class="list-block">
+      <div class="list-item"><div class="list-bullet">🔍</div><div class="list-text"><b>No Maps:</b> pesquise o nome da empresa + outra cidade. Se aparecer → lead regional.</div></div>
+      <div class="list-item"><div class="list-bullet">🔍</div><div class="list-text"><b>No Instagram/site:</b> se a bio mencionar mais de uma cidade ou tiver botão "ver todas as unidades".</div></div>
+      <div class="list-item"><div class="list-bullet">🔍</div><div class="list-text"><b>Na conversa:</b> "Vocês têm outras unidades além de [cidade]?"</div></div>
+    </div>
+
+    <div class="section-head"><div class="section-title" style="font-size:20px;">Segmentos regionais prioritários</div></div>
+    <div class="list-block">
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Clínicas com mais de uma unidade (odonto, estética, saúde)</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Redes de farmácias (Drogasil, Ultrafarma, independentes regionais)</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Lojas de suplementação com filiais</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Faculdades com campus em mais de uma cidade</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Concessionárias de grupos regionais</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Empresas de energia solar com equipe em toda a região</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Construtoras regionais</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Planos de saúde com representação nas 3 cidades</div></div>
+      <div class="list-item"><div class="list-bullet">→</div><div class="list-text">Marcas de suplementação com distribuidores locais</div></div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /leads-regional -->
+
+  <!-- LISTA SEMANAL + A/B/C + SEGMENTOS + ICP -->
+  <div class="sub-section" id="leads-lista">
+    <div class="section-head">
+      <div class="eyebrow">Organização</div>
+      <div class="section-title">Lista semanal + A/B/C</div>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <div class="card-title">Como montar a lista semanal</div>
+      <div class="card-text" style="margin-top:8px;">1. Toda segunda, reserve 30 min pra prospectar.<br>2. Use Maps + Instagram pra gerar 20–30 nomes.<br>3. Classifique A/B/C.<br>4. Aborde na ordem: A primeiro, depois B, C por último.</div>
+    </div></div>
+
+    <div class="section-head"><div class="section-title" style="font-size:20px;">Classificação A / B / C</div></div>
+    <div class="card">
+      <div style="background:var(--green);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:800;color:#fff;">🅰 Lead A — Prioritário</div>
+        <span class="tag tag-a">FOCO</span>
+      </div>
+      <div class="card-body">
+        <div class="card-text">✔ Segmento com alta afinidade com academia<br>✔ Empresa já investe em marketing (ads, Instagram ativo)<br>✔ Decisor identificado<br>✔ Opera na cidade da academia</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="background:var(--amber);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:800;color:#fff;">🅱 Lead B — Trabalhar</div>
+        <span class="tag tag-b">MÉDIO</span>
+      </div>
+      <div class="card-body">
+        <div class="card-text">✔ Segmento com afinidade média<br>✔ Algum sinal de investimento em marketing<br>⚠️ Decisor não confirmado ainda<br>⚠️ Pode precisar de mais educação sobre o produto</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="background:var(--muted);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:800;color:#fff;">🅲 Lead C — Baixa prioridade</div>
+        <span class="tag tag-c">BAIXO</span>
+      </div>
+      <div class="card-body">
+        <div class="card-text">✔ Segmento de baixa afinidade<br>⚠️ Sem sinal de verba de marketing<br>⚠️ Difícil encontrar o decisor<br>⚠️ Aborde só quando A e B estiverem esgotados</div>
+      </div>
+    </div>
+
+    <div class="section-head"><div class="section-title" style="font-size:20px;">ICP — Cliente ideal</div></div>
+    <div class="callout callout-do">
+      <div class="callout-icon">✅</div>
+      <div class="callout-text"><b>Perfil ideal:</b> negócio local B2C, dono ou gestor decide rápido, já investe em algum tipo de mídia/marketing, produto/serviço com afinidade com saúde/estética/consumo local, opera na cidade da academia.</div>
+    </div>
+    <div class="callout callout-dont">
+      <div class="callout-icon">🚫</div>
+      <div class="callout-text"><b>Não priorizar:</b> empresas 100% B2B, serviços sem relação com o cotidiano de quem treina, donos que já disseram não nos últimos 30 dias.</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /leads-lista -->
+
+</div><!-- /tab-leads -->
+
+
+<!-- ══════ TAB 3: VENDER ══════ -->
+<div class="tab-panel" id="tab-vender">
+
+  <div class="sub-nav-wrap">
+    <div class="sub-nav" id="vender-subnav">
+      <button class="sub-pill active" data-target="vender-processo">📋 Processo</button>
+      <button class="sub-pill" data-target="vender-scripts">💬 Scripts</button>
+      <button class="sub-pill" data-target="vender-diagnostico">🎯 Diagnóstico</button>
+      <button class="sub-pill" data-target="vender-objecoes">🛡️ Objeções</button>
+      <button class="sub-pill" data-target="vender-territorio">📍 Território</button>
+    </div>
+  </div>
+
+  <!-- PROCESSO -->
+  <div class="sub-section active" id="vender-processo">
+    <div class="section-head">
+      <div class="eyebrow">12 etapas</div>
+      <div class="section-title">Processo comercial</div>
+      <div class="section-sub">Siga a ordem. Pular etapa é a principal causa de proposta recusada.</div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">01</span><span class="acc-label">Encontrar leads</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-body" style="padding:0;grid-template-columns:1fr;">
+            <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Ter uma lista de leads qualificados antes de abordar qualquer um.</div></div>
+            <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Use Maps, Instagram, caminhada e indicações. Meta: 15–20/semana.</div></div>
+            <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Abordar sem registrar no CRM. Lead sem registro é lead perdido.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">02</span><span class="acc-label">Qualificar</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Definir se vale gastar energia nesse lead antes de ligar.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Classifique A/B/C pelo segmento, presença digital e chance de ter verba. Confirme se é local ou regional.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Investir muito tempo em lead C enquanto lead A fica esperando.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">03</span><span class="acc-label">Primeiro contato</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Gerar curiosidade e agendar uma conversa. Não vender ainda.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Use o script de primeiro contato no WhatsApp ou aborde presencialmente. Fale no máximo 2 frases sobre o que é. Peça 5 minutos.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Jogar preço no primeiro contato. Mata a conversa antes de começar.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">Exemplo</div><div class="step-field-text">"Oi [nome], posso te mostrar como sua marca aparece pra quem treina em [academia]? Leva 5 minutos."</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">04</span><span class="acc-label">Apresentar a Vi no Totem</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Cliente entender o produto antes de precisar tomar qualquer decisão.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Mostre a proposta comercial (PDF ou PPT). Explique: atenção qualificada, frequência, exclusividade, 25 cotas por unidade.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Apresentar sem antes confirmar que o decisor está na sala. Não mostre pro funcionário.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">05</span><span class="acc-label">Diagnosticar</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Entender o que o cliente precisa pra fazer a proposta certa.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Use as 7 perguntas de diagnóstico (aba Diagnóstico). Ouça mais do que fala. Confirme se é local ou regional.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Pular o diagnóstico e propor direto. Você vai oferecer o plano errado.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">06</span><span class="acc-label">Definir o plano certo</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Escolher o formato que faz sentido pra esse cliente específico.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Com base no diagnóstico, defina: Local, Cidade, Regional ou Premium. Se Regional/Premium → alinhe com Rodolfo antes de propor.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Propor plano regional sem falar com Rodolfo primeiro.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">07</span><span class="acc-label">Enviar proposta</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Apresentar uma proposta clara, com o plano certo e os valores exatos.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Mande o PDF/PPT correto (Local, Regional ou Premium). Avise no WhatsApp antes de mandar. Não mande sem avisar.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Mandar proposta genérica sem personalizar o nome do cliente e o plano recomendado.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">08</span><span class="acc-label">Follow-up</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Manter a proposta no radar sem ser chato.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">48h após envio: primeira mensagem de follow-up. 4–5 dias depois: segunda mensagem se não houver resposta.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Não fazer follow-up. 70% dos fechamentos acontecem depois do segundo contato.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">09</span><span class="acc-label">Negociar</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Tratar objeção sem baixar preço. Guiar pra o plano mais vantajoso.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Use as respostas de objeção (aba Objeções). Tente guiar pra plano anual se o cliente travar no preço.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Dar desconto sem alinhamento. Jamais altere preço por conta própria.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">10</span><span class="acc-label">Fechar</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Confirmar o plano, prazo, forma de pagamento e próximos passos.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Use o script de fechamento. Confirme: qual plano, qual academia(s), prazo, pagamento PIX ou cartão.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Sair da reunião sem compromisso claro. "Vou pensar" sem data de retorno = sem fechamento.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">11</span><span class="acc-label">Handoff pra Leilane</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Passar o cliente fechado pra Leilane com todas as informações.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Confirme: contrato assinado (Clicksign), pagamento confirmado. Mande o resumo do cliente pra Leilane com: nome, plano, academia, prazo, contato.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Passar cliente pra Leilane sem confirmar pagamento e assinatura.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">12</span><span class="acc-label">Acompanhar início</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="step-field"><div class="step-field-label">Objetivo</div><div class="step-field-text">Garantir que o cliente não vai embora nos primeiros 30 dias.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label">O que fazer</div><div class="step-field-text">Fale com o cliente na primeira semana: "Como está sendo? Precisando de algum ajuste?" Mostre interesse real.</div></div>
+          <div class="step-field" style="margin-top:8px;"><div class="step-field-label step-field-bad">Erro fatal</div><div class="step-field-text step-field-bad">Sumir depois de fechar. Cliente que não sente presença do vendedor cancela na renovação.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /vender-processo -->
+
+  <!-- SCRIPTS -->
+  <div class="sub-section" id="vender-scripts">
+    <div class="section-head">
+      <div class="eyebrow">Mensagens prontas</div>
+      <div class="section-title">Scripts</div>
+      <div class="section-sub">Toque pra abrir. Copie e adapte antes de mandar — não mande cru.</div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">01</span><span class="acc-label">Primeiro contato — WhatsApp</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome], tudo bem? Sou [seu nome], da Vi no Totem. A gente trabalha com mídia em vídeo dentro de academias aqui de [cidade] — vi que seu negócio tem tudo a ver com o público que treina por lá. Posso te mostrar rapidinho como funciona?</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">02</span><span class="acc-label">Primeiro contato — presencial</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi, tudo bem? Sou [seu nome], da Vi no Totem. A gente tem totens e telas dentro da [academia] aqui em [cidade] — são centenas de pessoas treinando todo dia. Vim conversar com você porque acho que seu negócio combina muito com esse público. Tem 5 minutos?</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">03</span><span class="acc-label">Mensagem curta de curiosidade</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Vi que você tem [tipo de negócio] em [cidade]. A gente tem um espaço de vídeo dentro da [academia] que a maioria dos negócios do seu segmento ainda não descobriu. Posso te mostrar?</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">04</span><span class="acc-label">Quando o cliente pede mais infos</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Claro! A Vi no Totem trabalha com mídia indoor em academias. Em vez de anunciar no feed onde todo mundo ignora, você aparece num ambiente que as pessoas frequentam 3x por semana — no totem e nas telas da [academia]. A exibição é em vídeo, em loop, o dia todo. E cada segmento tem exclusividade: nenhum concorrente direto seu na mesma grade. Posso te enviar a proposta completa pra você dar uma olhada?</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">05</span><span class="acc-label">Avisando envio de proposta</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Vou te enviar agora a proposta que a gente montou pra você. Já separei a opção que mais faz sentido pro seu perfil. Qualquer dúvida, é só falar.</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">06</span><span class="acc-label">Follow-up 48h após proposta</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome], tudo certo? Mandei a proposta há dois dias. Você conseguiu dar uma olhada? Queria saber se ficou alguma dúvida ou se posso ajudar com alguma coisa pra facilitar a decisão.</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">07</span><span class="acc-label">Follow-up 4–5 dias</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Passando pra atualizar: as cotas da [academia] estão preenchendo. Não quero que você perca a exclusividade do seu segmento por timing. Ainda faz sentido conversarmos?</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">08</span><span class="acc-label">Retomada de cliente sumido</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Faz um tempo que a gente não conversa. Entendo que o dia a dia é corrido. Queria só deixar aberta a porta: se em algum momento fizer sentido aparecer pra quem treina em [cidade], a gente tem espaço. Quando for hora certa pra você, me chama.</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">09</span><span class="acc-label">Mensagem de fechamento</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Maravilha. Então vamos confirmar: [Plano X], [academia(s)], por [prazo], com início em [data]. Pagamento via [PIX/cartão]. Vou encaminhar o contrato pelo Clicksign agora — assim que assinar, sua vaga está garantida!</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">10</span><span class="acc-label">Confirmando Clicksign</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Acabei de enviar o contrato pro seu e-mail via Clicksign. É bem rápido — só assinar digitalmente. Qualquer problema pra acessar, me fala que resolvo.</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">11</span><span class="acc-label">Avisando link de pagamento</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome]! Contrato assinado, agora é só confirmar o pagamento. Segue o link: [link]. Pode ser PIX ou cartão em até [X]x sem juros. Assim que confirmar, sua campanha entra na fila!</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">12</span><span class="acc-label">Boas-vindas após fechar</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome], seja bem-vindo à Vi no Totem! 🎉 Pagamento confirmado. Agora preciso de uma coisa: o vídeo da sua marca. O formato é [totem 1080×1920 / TV 1920×1080], MP4, até 20 segundos. Se precisar de ajuda pra produzir, me avisa. Em breve você vai aparecer pra quem treina em [cidade]!</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-num">13</span><span class="acc-label">Apresentação da solução</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="script-box">
+            <div class="script-text">Oi [nome], com base no que você me contou, o plano que mais faz sentido pra você é o [Plano X]. Ele cobre [academia(s)], garante exclusividade no seu segmento e o investimento fica em [R$X/mês]. Posso te mostrar os detalhes?</div>
+          </div>
+          <button class="copy-btn" onclick="copyScript(this)"><span class="copy-icon">📋</span> Copiar texto</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /vender-scripts -->
+
+  <!-- DIAGNÓSTICO -->
+  <div class="sub-section" id="vender-diagnostico">
+    <div class="section-head">
+      <div class="eyebrow">Antes da proposta</div>
+      <div class="section-title">Perguntas de diagnóstico</div>
+      <div class="section-sub">Faça essas perguntas antes de propor qualquer plano. Ouça mais do que fala.</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <tr><th>O que descobrir</th><th>Como perguntar</th></tr>
+        <tr><td><b>Local ou regional?</b></td><td>"Vocês têm mais unidades além de [cidade]?"</td></tr>
+        <tr><td><b>Foco: reconhecimento, fluxo ou venda?</b></td><td>"O principal objetivo de vocês com marketing é aumentar o reconhecimento da marca, trazer mais gente pra loja, ou vender mais direto?"</td></tr>
+        <tr><td><b>Já investe em marketing?</b></td><td>"Vocês já fazem algum tipo de divulgação hoje — digital, rádio, panfleto?"</td></tr>
+        <tr><td><b>Já anuncia em outros canais?</b></td><td>"Rodando anúncio no Instagram, Google, ou em alguma mídia local?"</td></tr>
+        <tr><td><b>Tem verba disponível?</b></td><td>"Tem uma verba mensal reservada pra marketing? Mesmo que pequena, só pra entender a escala."</td></tr>
+        <tr><td><b>Público da academia faz sentido?</b></td><td>"Seu cliente típico tem que perfil? Idade, renda, hábitos?"</td></tr>
+        <tr><td><b>Chance de regionalizar?</b></td><td>"Se der bom resultado aqui, faria sentido aparecer nas outras cidades da rede?"</td></tr>
+      </table>
+    </div>
+
+    <div class="callout callout-do">
+      <div class="callout-icon">💡</div>
+      <div class="callout-text"><b>Dica:</b> com as respostas dessas 7 perguntas você já sabe qual plano propor, qual argumento usar e se precisa envolver o Rodolfo.</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /vender-diagnostico -->
+
+  <!-- OBJEÇÕES -->
+  <div class="sub-section" id="vender-objecoes">
+    <div class="section-head">
+      <div class="eyebrow">Como responder</div>
+      <div class="section-title">Objeções mais comuns</div>
+      <div class="section-sub">Não rebata na defensiva. Entenda antes de responder.</div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Está caro"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Entendo. Vamos olhar junto: no plano anual fica R$297 por mês. Isso é menos do que um impulsionamento de post por semana — só que em vez de aparecer no feed e ser rolado, você aparece pra quem treina ali toda semana, de verdade. O que seria um valor que faria sentido pra você?</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Não sei se funciona"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Faz todo sentido querer ter segurança antes. A diferença da mídia indoor é que você não está competindo com 30 anúncios no mesmo feed — é praticamente o único estímulo visual da pessoa ali. Repetição é o que cria memória de marca. Quer começar pelo plano trimestral justamente pra testar sem compromisso longo?</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Preciso pensar"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Claro, decisão assim precisa de tempo. Só quero deixar um ponto: a exclusividade é por segmento e as cotas são limitadas — tem [número] vagas nessa unidade. Se você decidir depois que outro do seu segmento entrar, a exclusividade não estará mais disponível. Quando você consegue dar uma resposta?</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Já anuncio no Instagram"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Instagram é ótimo — nós usamos junto, não em vez. A diferença é o contexto: no Instagram você disputa atenção com memes, notícias e outros anúncios. Na academia, sua marca é a única na tela, num ambiente onde a pessoa está relaxada e receptiva. São canais complementares.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Não tenho tempo pra ver isso agora"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Entendo totalmente. Posso te enviar a proposta por WhatsApp e você olha quando tiver um minuto? Leva menos de 2 minutos de leitura. Se não fizer sentido, sem problema nenhum.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Quero falar depois"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Tudo bem! Quando seria um bom momento? Posso reservar sua cota por alguns dias enquanto você decide — assim a exclusividade fica garantida pra você.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Não sei se meu público está na academia"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Boa pergunta. Quem treina tende a ter renda acima da média, cuidar da saúde e aparência, e consumir mais em categorias como alimentação, estética, suplementação e serviços locais. Se seu negócio atende pessoas assim, você vai encontrá-las lá dentro com certeza.</div></div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="acc-label">"Agora não cabe no orçamento"</span><span class="acc-arrow">▼</span></button>
+        <div class="acc-body">
+          <div class="response-box"><div class="response-text">Entendo. Quando o orçamento liberar, a gente conversa — só quero que você saiba que as cotas são limitadas e o segmento pode estar ocupado. Posso te chamar em [30 dias]? Às vezes o timing muda.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /vender-objecoes -->
+
+  <!-- TERRITÓRIO -->
+  <div class="sub-section" id="vender-territorio">
+    <div class="section-head">
+      <div class="eyebrow">Regras de campo</div>
+      <div class="section-title">Território e conflito</div>
+      <div class="section-sub">Seguir essas regras evita conflito com outros vendedores e com a operação.</div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text"><b>Regra de ouro:</b> lead registrado no CRM antes de abordar. Quem registra primeiro é dono por 15 dias.</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <tr><th>Regra</th><th>O que fazer</th></tr>
+        <tr><td>Lead não registrado</td><td>Registre antes de qualquer contato.</td></tr>
+        <tr><td>15 dias sem avanço</td><td>Lead volta pra pool geral.</td></tr>
+        <tr><td>Lead regional identificado</td><td>Avise o Rodolfo antes de qualquer proposta.</td></tr>
+        <tr><td>Proposta regional/premium</td><td>Nunca envie sem alinhamento com Rodolfo.</td></tr>
+      </table>
+    </div>
+
+    <div class="section-head"><div class="section-title" style="font-size:20px;">Por cidade</div></div>
+    <div class="card"><div class="card-body">
+      <div class="icon-row-title">📍 Cacoal</div>
+      <div class="card-text" style="margin-top:4px;">Stark Cacoal. Lead local = qualquer segmento da cidade. Prioridade comercial consolidada.</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="icon-row-title">📍 Rolim de Moura</div>
+      <div class="card-text" style="margin-top:4px;">Evoxx Rolim. Operação totem. Cidade menor = ciclo de vendas mais curto. Decisores mais acessíveis.</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="icon-row-title">📍 Ji-Paraná</div>
+      <div class="card-text" style="margin-top:4px;">Stark JP + Modelo do Corpo. Maior estrutura da rede. Ji-Paraná está em lançamento — use pacote promocional como argumento de urgência.</div>
+    </div></div>
+    <div class="section-gap"></div>
+  </div><!-- /vender-territorio -->
+
+</div><!-- /tab-vender -->
+
+
+<!-- ══════ TAB 4: APOIO ══════ -->
+<div class="tab-panel" id="tab-apoio">
+
+  <div class="sub-nav-wrap">
+    <div class="sub-nav" id="apoio-subnav">
+      <button class="sub-pill active" data-target="apoio-checklists">✅ Checklists</button>
+      <button class="sub-pill" data-target="apoio-planos">📊 Planos</button>
+      <button class="sub-pill" data-target="apoio-ferramentas">🛠️ Ferramentas</button>
+      <button class="sub-pill" data-target="apoio-rodolfo">👥 Time</button>
+    </div>
+  </div>
+
+  <!-- CHECKLISTS -->
+  <div class="sub-section active" id="apoio-checklists">
+    <div class="section-head">
+      <div class="eyebrow">6 listas</div>
+      <div class="section-title">Checklists</div>
+      <div class="section-sub">Toque nos itens pra marcar. Resetam ao recarregar a página.</div>
+    </div>
+
+    <div class="checklist" id="cl-lead">
+      <div class="checklist-head"><span>📋 Cadastro de lead</span><span class="checklist-count" id="cl-lead-count">0 / 7</span></div>
+      <div class="checklist-bar"><div class="checklist-bar-fill" id="cl-lead-bar" style="width:0%"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Nome da empresa registrado</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Cidade e academia identificadas</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Segmento definido</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Contato do decisor salvo</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Classificado A / B / C</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Local ou regional identificado</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-lead')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Lead registrado no CRM antes de ligar</div></div>
+    </div>
+
+    <div class="checklist" id="cl-preproposta">
+      <div class="checklist-head"><span>📝 Antes da proposta</span><span class="checklist-count" id="cl-preproposta-count">0 / 5</span></div>
+      <div class="checklist-bar"><div class="checklist-bar-fill" id="cl-preproposta-bar" style="width:0%"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-preproposta')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Diagnóstico completo (7 perguntas)</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-preproposta')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Plano certo definido</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-preproposta')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Se regional/premium: Rodolfo alinhado</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-preproposta')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Proposta personalizada com nome do cliente</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-preproposta')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Decisor confirmado pra receber a proposta</div></div>
+    </div>
+
+    <div class="checklist" id="cl-enviada">
+      <div class="checklist-head"><span>📤 Proposta enviada</span><span class="checklist-count" id="cl-enviada-count">0 / 5</span></div>
+      <div class="checklist-bar"><div class="checklist-bar-fill" id="cl-enviada-bar" style="width:0%"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-enviada')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Mensagem de aviso enviada antes do PDF</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-enviada')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Proposta enviada (arquivo correto)</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-enviada')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Data do follow-up de 48h registrada no CRM</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-enviada')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">CRM atualizado para "proposta enviada"</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-enviada')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Lembrete de follow-up 4–5 dias criado</div></div>
+    </div>
+
+    <div class="checklist" id="cl-fechamento">
+      <div class="checklist-head"><span>🤝 Fechamento</span><span class="checklist-count" id="cl-fechamento-count">0 / 5</span></div>
+      <div class="checklist-bar"><div class="checklist-bar-fill" id="cl-fechamento-bar" style="width:0%"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-fechamento')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Plano, academia e prazo confirmados verbalmente</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-fechamento')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Forma de pagamento definida (PIX ou cartão)</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-fechamento')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Contrato enviado via Clicksign</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-fechamento')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Pagamento confirmado</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-fechamento')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">CRM atualizado para "fechado"</div></div>
+    </div>
+
+    <div class="checklist" id="cl-handoff">
+      <div class="checklist-head"><span>🤲 Handoff pra Leilane</span><span class="checklist-count" id="cl-handoff-count">0 / 4</span></div>
+      <div class="checklist-bar"><div class="checklist-bar-fill" id="cl-handoff-bar" style="width:0%"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-handoff')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Resumo enviado: nome, plano, academia, prazo, contato</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-handoff')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Cliente apresentado formalmente à Leilane</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-handoff')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Contrato assinado confirmado</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-handoff')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Pagamento confirmado antes de passar</div></div>
+    </div>
+
+    <div class="checklist" id="cl-inicio">
+      <div class="checklist-head"><span>🚀 Início de campanha</span><span class="checklist-count" id="cl-inicio-count">0 / 4</span></div>
+      <div class="checklist-bar"><div class="checklist-bar-fill" id="cl-inicio-bar" style="width:0%"></div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-inicio')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Vídeo solicitado ao cliente</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-inicio')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Formato correto passado (totem 9:16 / TV 16:9, MP4, 20s)</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-inicio')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Contato na primeira semana de veiculação</div></div>
+      <div class="cl-item" onclick="toggleCheck(this,'cl-inicio')"><div class="cl-check"><span class="cl-check-icon">✓</span></div><div class="cl-label">Renovação agendada 30 dias antes do vencimento</div></div>
+    </div>
+
+    <div class="section-gap"></div>
+  </div><!-- /apoio-checklists -->
+
+  <!-- PLANOS REFERÊNCIA -->
+  <div class="sub-section" id="apoio-planos">
+    <div class="section-head">
+      <div class="eyebrow">Referência definitiva</div>
+      <div class="section-title">Planos: quando usar</div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-card-head"><div class="plan-name">Plano Local</div><span class="tag tag-local">LOCAL</span></div>
+      <div class="plan-body">
+        <div class="plan-pricing">🥉 Bronze trimestral R$397/mês — total R$1.191<br>🥈 Prata semestral R$347/mês — total R$2.082<br>🥇 Ouro anual R$297/mês — total R$3.564</div>
+        <div class="plan-when"><b>Quando:</b> cliente local, 1 academia, 1 cidade.<br><b>Perfil:</b> negócio de bairro, decisor rápido.<br><b>Como identificar:</b> só opera numa cidade, quer testar o canal.</div>
+      </div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-card-head"><div class="plan-name">Plano Cidade</div><span class="tag tag-cidade">CIDADE</span></div>
+      <div class="plan-body">
+        <div class="plan-pricing">Trimestral R$597/mês (R$1.791)<br>Semestral R$547/mês (R$3.282)<br>Anual R$497/mês (R$5.964)</div>
+        <div class="plan-when"><b>Quando:</b> quer cobrir todas as academias de uma cidade.<br><b>Hoje principalmente Ji-Paraná:</b> Stark JP + Modelo do Corpo JP.<br><b>Identificar:</b> quer presença total, não negociar academia por academia.</div>
+      </div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-card-head"><div class="plan-name">Plano Regional</div><span class="tag tag-regional">REGIONAL</span></div>
+      <div class="plan-body">
+        <div class="plan-pricing">Trimestral R$697/mês (R$2.091)<br>Semestral R$647/mês (R$3.882)<br>Anual R$597/mês (R$7.164)</div>
+        <div class="plan-when"><b>Quando:</b> cliente atua em 2 das 3 cidades.<br><b>Identificar:</b> confirme endereço em 2 cidades antes de propor.<br><b>⚠️ Obrigatório:</b> alinhar com Rodolfo antes.</div>
+      </div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-card-head"><div class="plan-name">Regional Completo</div><span class="tag tag-regional">3 CIDADES</span></div>
+      <div class="plan-body">
+        <div class="plan-pricing">Semestral R$747/mês (R$4.482)<br>Anual R$697/mês (R$8.364)</div>
+        <div class="plan-when"><b>Quando:</b> quer presença nas 3 cidades.<br><b>Identificar:</b> já presente em Cacoal, Rolim e Ji-Paraná.<br><b>⚠️ Sempre via Rodolfo.</b></div>
+      </div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-card-head"><div class="plan-name">Lançamento Ji-Paraná</div><span class="tag tag-b">PROMO 60 dias</span></div>
+      <div class="plan-body">
+        <div class="plan-pricing">15% off Plano Local Trimestral → <b>R$595/mês</b></div>
+        <div class="plan-when"><b>Quando:</b> lead de Ji-Paraná precisando de senso de urgência.<br><b>Identificar:</b> use sempre quando o lead JP estiver titubeando.</div>
+      </div>
+    </div>
+
+    <div class="plan-card amber-border">
+      <div class="plan-card-head"><div class="plan-name">Pacote Premium</div><span class="tag tag-premium">★ PREMIUM</span></div>
+      <div class="plan-body">
+        <div class="plan-pricing" style="color:var(--amber2);font-weight:700;">Proposta personalizada — sem preço tabelado</div>
+        <div class="plan-when"><b>Quando:</b> Modelo do Corpo JP como unidade âncora, dominância de marca, ticket alto.<br><b>⚠️ Nunca envie proposta premium sozinho.</b> Sempre com Rodolfo.</div>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /apoio-planos -->
+
+  <!-- FERRAMENTAS -->
+  <div class="sub-section" id="apoio-ferramentas">
+    <div class="section-head">
+      <div class="eyebrow">Atalhos do dia a dia</div>
+      <div class="section-title">Ferramentas</div>
+      <div class="section-sub">Botões azuis abrem direto. Laranja = link interno da Vi no Totem (peça pro Rodolfo ou Leilane e substitua aqui).</div>
+    </div>
+
+    <div class="tool-grid">
+      <a href="https://maps.google.com" target="_blank" style="text-decoration:none;">
+        <div class="tool-btn">
+          <div class="tool-icon">🗺️</div>
+          <div class="tool-title">Google Maps</div>
+          <div class="tool-desc">Prospecção por segmento e raio</div>
+        </div>
+      </a>
+      <a href="https://wa.me/" target="_blank" style="text-decoration:none;">
+        <div class="tool-btn">
+          <div class="tool-icon">💬</div>
+          <div class="tool-title">WhatsApp</div>
+          <div class="tool-desc">Abordagem, follow-up e fechamento</div>
+        </div>
+      </a>
+      <a href="https://instagram.com" target="_blank" style="text-decoration:none;">
+        <div class="tool-btn">
+          <div class="tool-icon">📸</div>
+          <div class="tool-title">Instagram</div>
+          <div class="tool-desc">Captação por cidade e seguidores</div>
+        </div>
+      </a>
+      <a href="https://clicksign.com" target="_blank" style="text-decoration:none;">
+        <div class="tool-btn">
+          <div class="tool-icon">✍️</div>
+          <div class="tool-title">Clicksign</div>
+          <div class="tool-desc">Assinatura digital de contrato</div>
+        </div>
+      </a>
+      <div class="tool-btn placeholder" onclick="alert('Peça o link do CRM pro Rodolfo ou Leilane e substitua aqui.')">
+        <div class="tool-icon">📊</div>
+        <div class="tool-title">CRM / Planilha</div>
+        <div class="tool-desc">[colar link interno aqui]</div>
+      </div>
+      <div class="tool-btn placeholder" onclick="alert('Peça o link do pagamento.')">
+        <div class="tool-icon">💳</div>
+        <div class="tool-title">Link de pagamento</div>
+        <div class="tool-desc">[colar link interno aqui]</div>
+      </div>
+      <div class="tool-btn placeholder" onclick="alert('Peça a pasta de propostas.')">
+        <div class="tool-icon">📁</div>
+        <div class="tool-title">Pasta de propostas</div>
+        <div class="tool-desc">[colar link interno aqui]</div>
+      </div>
+      <div class="tool-btn placeholder" onclick="alert('Peça a pasta de vídeos.')">
+        <div class="tool-icon">🎬</div>
+        <div class="tool-title">Pasta de vídeos</div>
+        <div class="tool-desc">[colar link interno aqui]</div>
+      </div>
+      <div class="tool-btn placeholder" onclick="alert('Peça a pasta de contratos.')">
+        <div class="tool-icon">📜</div>
+        <div class="tool-title">Contratos</div>
+        <div class="tool-desc">[colar link interno aqui]</div>
+      </div>
+      <div class="tool-btn placeholder" onclick="alert('Peça o roteiro de preços.')">
+        <div class="tool-icon">💰</div>
+        <div class="tool-title">Tabela de preços</div>
+        <div class="tool-desc">[colar link interno aqui]</div>
+      </div>
+    </div>
+
+    <div class="callout callout-info" style="margin-top:4px;">
+      <div class="callout-icon">📱</div>
+      <div class="callout-text"><b>Formato de vídeo:</b> Totem: 1080×1920, 9:16, MP4, até 20s. TVs: 1920×1080, 16:9, MP4, até 20s.</div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /apoio-ferramentas -->
+
+  <!-- RODOLFO / LEILANE -->
+  <div class="sub-section" id="apoio-rodolfo">
+    <div class="section-head">
+      <div class="eyebrow">O time</div>
+      <div class="section-title">Quando envolver quem</div>
+    </div>
+
+    <div class="card dark">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--navy3);">
+        <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:var(--amber);letter-spacing:1.5px;text-transform:uppercase;">Rodolfo — antes de fechar</div>
+      </div>
+      <div class="icon-row" style="border-color:var(--navy3);">
+        <div class="icon-circle amber sm">🎯</div>
+        <div class="icon-row-text"><div class="icon-row-title" style="color:#fff;">Lead identificado como regional</div><div class="icon-row-desc">Qualquer lead com presença em mais de uma cidade.</div></div>
+      </div>
+      <div class="icon-row" style="border-color:var(--navy3);">
+        <div class="icon-circle amber sm">📋</div>
+        <div class="icon-row-text"><div class="icon-row-title" style="color:#fff;">Proposta Regional, Completo ou Premium</div><div class="icon-row-desc">Nunca envie esses planos sem alinhamento prévio.</div></div>
+      </div>
+      <div class="icon-row" style="border-color:var(--navy3);">
+        <div class="icon-circle amber sm">🤝</div>
+        <div class="icon-row-text"><div class="icon-row-title" style="color:#fff;">Condição fora da tabela</div><div class="icon-row-desc">Cliente pedindo desconto ou condição especial.</div></div>
+      </div>
+      <div class="icon-row">
+        <div class="icon-circle amber sm">❓</div>
+        <div class="icon-row-text"><div class="icon-row-title" style="color:#fff;">Dúvida sobre disponibilidade de cota</div><div class="icon-row-desc">Não confirme disponibilidade sem checar com Rodolfo.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);">
+        <div class="eyebrow">Leilane — depois de fechar</div>
+      </div>
+      <div class="icon-row">
+        <div class="icon-circle green sm">✅</div>
+        <div class="icon-row-text"><div class="icon-row-title">Contrato assinado + pagamento confirmado</div><div class="icon-row-desc">Só passe depois de confirmar os dois. Não antes.</div></div>
+      </div>
+      <div class="icon-row">
+        <div class="icon-circle green sm">📝</div>
+        <div class="icon-row-text"><div class="icon-row-title">Resumo completo do cliente</div><div class="icon-row-desc">Nome, plano, academia(s), prazo, contato do decisor.</div></div>
+      </div>
+      <div class="icon-row">
+        <div class="icon-circle green sm">🎬</div>
+        <div class="icon-row-text"><div class="icon-row-title">A partir daqui é dela</div><div class="icon-row-desc">Vídeo, grade de exibição e acompanhamento da campanha = Leilane.</div></div>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+  </div><!-- /apoio-rodolfo -->
+
+</div><!-- /tab-apoio -->
+
+
+<!-- ══════ TAB 5: ROTINA ══════ -->
+<div class="tab-panel" id="tab-rotina">
+
+  <div class="section-head">
+    <div class="eyebrow">Todo dia</div>
+    <div class="section-title">Rotina diária</div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Início do dia · 8h–9h</div>
+        <div class="tl-title">Abrir CRM e revisar leads</div>
+        <div class="tl-desc">Checar quem está em follow-up hoje. Verificar quem não respondeu ontem. Priorizar A antes de B.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Manhã · 9h–12h</div>
+        <div class="tl-title">Prospecção ativa</div>
+        <div class="tl-desc">Usar Maps e Instagram pra gerar 5 novos leads. Lançar no CRM antes de qualquer contato. Fazer 5–8 abordagens novas (WhatsApp ou presencial).</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Início da tarde · 13h–14h</div>
+        <div class="tl-title">Reuniões e apresentações</div>
+        <div class="tl-desc">Bloco de visitas presenciais ou chamadas de video. Meta: 1 apresentação por dia nos dias de maior prospecção.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Tarde · 14h–17h</div>
+        <div class="tl-title">Follow-ups e propostas</div>
+        <div class="tl-desc">Mandar follow-up nos que estão há 48h e 4–5 dias com proposta pendente. Enviar propostas para leads diagnosticados.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-time">Fim do dia · 17h–18h</div>
+        <div class="tl-title">Atualizar CRM</div>
+        <div class="tl-desc">Registrar todos os contatos do dia. Atualizar status dos leads. Anotar próximos passos de cada negociação aberta.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-head">
+    <div class="eyebrow">Por dia da semana</div>
+    <div class="section-title">Rotina semanal</div>
+  </div>
+
+  <div class="card"><div class="card-body">
+    <div class="eyebrow">Segunda-feira</div>
+    <div class="card-title" style="margin-top:4px;">Planejamento semanal</div>
+    <div class="card-text">Reserve 30 min pra prospectar via Maps/Instagram e montar a lista de 20–30 leads. Classifique A/B/C. Defina quantas visitas vai fazer na semana.</div>
+  </div></div>
+
+  <div class="card"><div class="card-body">
+    <div class="eyebrow">Terça, quarta e quinta</div>
+    <div class="card-title" style="margin-top:4px;">Execução intensa</div>
+    <div class="card-text">Dias de abordagem, apresentação e proposta. Tente fazer ao menos 1 apresentação por dia. Mantenha os follow-ups em dia.</div>
+  </div></div>
+
+  <div class="card"><div class="card-body">
+    <div class="eyebrow">Sexta-feira</div>
+    <div class="card-title" style="margin-top:4px;">Fechamento e balanço</div>
+    <div class="card-text">Pressionar os que estão perto de fechar. Atualizar CRM com o status de tudo. Calcular os indicadores da semana.</div>
+  </div></div>
+
+  <div class="divider"></div>
+  <div class="section-head">
+    <div class="eyebrow">O que medir</div>
+    <div class="section-title">Indicadores</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-label">Leads novos</div>
+      <div class="kpi-target">15–20</div>
+      <div class="kpi-unit">por semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📞</div>
+      <div class="kpi-label">Contatos</div>
+      <div class="kpi-target">8–10</div>
+      <div class="kpi-unit">por dia</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📊</div>
+      <div class="kpi-label">Apresentações</div>
+      <div class="kpi-target">3–5</div>
+      <div class="kpi-unit">por semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📄</div>
+      <div class="kpi-label">Propostas</div>
+      <div class="kpi-target">2–3</div>
+      <div class="kpi-unit">por semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🤝</div>
+      <div class="kpi-label">Fechamentos</div>
+      <div class="kpi-target">1–2</div>
+      <div class="kpi-unit">por semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">📈</div>
+      <div class="kpi-label">Conversão</div>
+      <div class="kpi-target">&gt;30%</div>
+      <div class="kpi-unit">proposta → fechamento</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🏙️</div>
+      <div class="kpi-label">Ocupação</div>
+      <div class="kpi-target">25</div>
+      <div class="kpi-unit">cotas máx. por unidade</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-label">Faturamento</div>
+      <div class="kpi-target">—</div>
+      <div class="kpi-unit">meta definida pela gestão</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-head">
+    <div class="eyebrow">Resumo do processo</div>
+    <div class="section-title">Fluxo do lead</div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">Etapas 1–2</div><div class="tl-title">Encontrar e qualificar</div><div class="tl-desc">Lead no CRM, classificado A/B/C.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">Etapas 3–4</div><div class="tl-title">Contato e apresentação</div><div class="tl-desc">Primeiro contato → apresentação da Vi no Totem.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">Etapas 5–6</div><div class="tl-title">Diagnóstico e plano certo</div><div class="tl-desc">7 perguntas → plano definido → Rodolfo se regional.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">Etapas 7–8</div><div class="tl-title">Proposta e follow-up</div><div class="tl-desc">Proposta enviada → cadência 48h e 4–5 dias.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">Etapas 9–10</div><div class="tl-title">Negociação e fechamento</div><div class="tl-desc">Objeção tratada → contrato Clicksign → pagamento.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div></div>
+      <div class="tl-content"><div class="tl-time">Etapas 11–12</div><div class="tl-title">Handoff e início</div><div class="tl-desc">Leilane assume → campanha no ar → acompanhamento.</div></div>
+    </div>
+  </div>
+
+  <div class="callout callout-do" style="margin:0 16px 24px;">
+    <div class="callout-icon">🏆</div>
+    <div class="callout-text"><b>Regra do jogo:</b> quem vende cresce · quem cuida mantém · quem controla lucra. Se uma das três falhar, a empresa trava.</div>
+  </div>
+  <div class="section-gap"></div>
+
+</div><!-- /tab-rotina -->
+
+</div><!-- /tab-panels -->
+
+<!-- ═══════════ BOTTOM NAV ═══════════ -->
+<nav class="bottom-nav">
+  <button class="nav-tab active" id="btn-inicio" onclick="goTab('tab-inicio')">
+    <span class="tab-icon">🏠</span>
+    <span class="tab-label">Início</span>
+  </button>
+  <button class="nav-tab" id="btn-leads" onclick="goTab('tab-leads')">
+    <span class="tab-icon">🎯</span>
+    <span class="tab-label">Leads</span>
+  </button>
+  <button class="nav-tab" id="btn-vender" onclick="goTab('tab-vender')">
+    <span class="tab-icon">💬</span>
+    <span class="tab-label">Vender</span>
+  </button>
+  <button class="nav-tab" id="btn-apoio" onclick="goTab('tab-apoio')">
+    <span class="tab-icon">✅</span>
+    <span class="tab-label">Apoio</span>
+  </button>
+  <button class="nav-tab" id="btn-rotina" onclick="goTab('tab-rotina')">
+    <span class="tab-icon">📅</span>
+    <span class="tab-label">Rotina</span>
+  </button>
+</nav>
+
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<script>
+// ── Tab switching ──
+const TAB_MAP = {
+  'tab-inicio':'btn-inicio','tab-leads':'btn-leads',
+  'tab-vender':'btn-vender','tab-apoio':'btn-apoio','tab-rotina':'btn-rotina'
+};
+function goTab(id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  const panel = document.getElementById(id);
+  if(panel){ panel.classList.add('active'); panel.scrollTop=0; }
+  const btn = document.getElementById(TAB_MAP[id]);
+  if(btn) btn.classList.add('active');
+}
+
+// ── Sub-nav ──
+document.querySelectorAll('.sub-nav').forEach(nav=>{
+  nav.querySelectorAll('.sub-pill').forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      const target = pill.dataset.target;
+      const parent = pill.closest('.tab-panel');
+      parent.querySelectorAll('.sub-pill').forEach(p=>p.classList.remove('active'));
+      parent.querySelectorAll('.sub-section').forEach(s=>s.classList.remove('active'));
+      pill.classList.add('active');
+      const sec = document.getElementById(target);
+      if(sec){ sec.classList.add('active'); parent.scrollTop=0; }
+    });
+  });
+});
+
+// ── Accordions ──
+document.querySelectorAll('.acc-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const item = h.parentElement;
+    const wasOpen = item.classList.contains('open');
+    // close siblings
+    item.parentElement.querySelectorAll('.acc-item.open').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// ── Copy script ──
+function copyScript(btn){
+  const box = btn.previousElementSibling;
+  const text = box ? box.textContent.trim() : '';
+  if(navigator.clipboard && text){
+    navigator.clipboard.writeText(text).then(()=>showToast('Copiado! ✓'));
+  } else {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); showToast('Copiado! ✓'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+// ── Checklists ──
+const clState = {};
+function toggleCheck(item, listId){
+  item.classList.toggle('checked');
+  updateChecklist(listId);
+}
+function updateChecklist(id){
+  const cl = document.getElementById(id);
+  if(!cl) return;
+  const items = cl.querySelectorAll('.cl-item');
+  const checked = cl.querySelectorAll('.cl-item.checked').length;
+  const total = items.length;
+  const count = cl.querySelector('.checklist-count');
+  const bar = cl.querySelector('.checklist-bar-fill');
+  if(count) count.textContent = checked + ' / ' + total;
+  if(bar) bar.style.width = (total > 0 ? Math.round((checked/total)*100) : 0) + '%';
+}
+
+// ── Search toggle (scroll to top / no-op placeholder) ──
+document.getElementById('searchToggle').addEventListener('click',()=>{
+  const active = document.querySelector('.tab-panel.active');
+  if(active) active.scrollTop = 0;
+  showToast('Use Ctrl+F ou a busca do navegador 🔍');
+});
+</script>
+</body>
+</html>
